@@ -1,10 +1,12 @@
 
-name: Containerized Runner Test
+name: Containerized Runner Test and Build
 
 on:
   workflow_dispatch:
 
 jobs:
+
+  # Job 1: Verify self-hosted runner
   test:
     runs-on: self-hosted
 
@@ -25,4 +27,40 @@ jobs:
           echo "Docker Version:"
           docker version
 
-          
+  # Job 2: Build and push runner image
+  build-and-push:
+    runs-on: self-hosted
+    needs: test
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login \
+            -u "$DOCKERHUB_USERNAME" \
+            --password-stdin
+
+      - name: Generate Image Tags
+        run: |
+          echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build Docker Image
+        run: |
+          docker build \
+            -t abhilashreddy1/containerized-github-runner:${IMAGE_TAG} \
+            -t abhilashreddy1/containerized-github-runner:latest \
+            .
+
+      - name: Push Docker Image
+        run: |
+          docker push abhilashreddy1/containerized-github-runner:${IMAGE_TAG}
+          docker push abhilashreddy1/containerized-github-runner:latest
+
+      - name: Logout from Docker Hub
+        if: always()
+        run: docker logout
