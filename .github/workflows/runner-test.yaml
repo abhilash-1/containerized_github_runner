@@ -1,0 +1,29 @@
+
+name: Containerized Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: self-hosted
+
+    steps:
+      - name: Verify runner environment
+        run: |
+          echo "Hello from self-hosted runner!"
+
+          echo "Hostname:"
+          hostname
+
+          echo "Operating System:"
+          cat /etc/os-release
+
+          echo "Architecture:"
+          uname -m
+
+          echo "Docker Version:"
+          docker version
+
+          echo "Buildx Version:"
+          docker buildx version
