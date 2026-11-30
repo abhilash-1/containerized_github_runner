@@ -35,6 +35,9 @@ RUN curl -fL \
 # Set permissions
 RUN chown -R runner:runner /home/runner
 
+# Install Azure CLI
+RUN curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+
 # Copy startup script
 COPY entrypoint.sh /entrypoint.sh
 
