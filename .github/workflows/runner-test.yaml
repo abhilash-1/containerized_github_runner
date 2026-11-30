@@ -26,4 +26,4 @@ jobs:
           docker version
 
           echo "Buildx Version:"
-          docker buildx version
+          sudo docker buildx version
