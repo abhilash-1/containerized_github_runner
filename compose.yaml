@@ -1,0 +1,27 @@
+
+services:
+  github-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: containerized-github-runner:latest
+    container_name: github-runner
+
+    restart: unless-stopped
+    init: true
+
+    environment:
+      GITHUB_URL: ${GITHUB_URL}
+      RUNNER_TOKEN: ${RUNNER_TOKEN}
+      RUNNER_NAME: ${RUNNER_NAME}
+
+    group_add:
+      - "${DOCKER_GID}"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner-home:/home/runner
+
+volumes:
+  runner-home:
