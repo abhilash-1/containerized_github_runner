@@ -1,0 +1,29 @@
+
+name: Provision Slide-2 Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  provision:
+    runs-on: [self-hosted, Linux, ARM64]
+
+    steps:
+      - name: Checkout Runner Framework
+        uses: actions/checkout@v4
+
+      - name: Validate Compose Configuration
+        run: |
+          sudo docker compose config --quiet
+
+      - name: Start Slide-2 Runner
+        run: |
+          sudo docker compose up -d slide2-runner
+
+      - name: Verify Runner Container
+        run: |
+          sudo docker ps --filter name=slide2-github-runner-nodejs
+
+      - name: Check Runner Logs
+        run: |
+          sudo docker logs --tail 30 slide2-github-runner-nodejs

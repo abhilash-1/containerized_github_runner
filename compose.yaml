@@ -46,7 +46,28 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - slide1-runner-home:/home/runner
 
+  #New runner - Slide-2 repo
+  slide2-runner:
+    image: containerized-github-runner:latest
+    container_name: slide2-github-runner-nodejs
+
+    restart: unless-stopped
+    init: true
+
+    environment:
+      GITHUB_URL: ${SLIDE2_GITHUB_URL}
+      RUNNER_TOKEN: ${SLIDE2_RUNNER_TOKEN}
+      RUNNER_NAME: ${SLIDE2_RUNNER_NAME}
+
+    group_add:
+      - "${DOCKER_GID}"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - slide2-runner-home:/home/runner
+
 
 volumes:
   runner-home:
   slide1-runner-home:
+  slide2-runner-home:
