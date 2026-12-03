@@ -24,7 +24,7 @@ cd /home/runner/actions-runner
 
 # fi
 
-//Ephemeral runner configuration
+# //Ephemeral runner configuration
 
 EPHEMERAL_RUNNER=${EPHEMERAL_RUNNER:-false}
 
@@ -35,6 +35,10 @@ CONFIG_ARGS="
   --unattended
   --replace
 "
+
+if [ -n "$RUNNER_LABELS" ]; then
+    CONFIG_ARGS="$CONFIG_ARGS --labels $RUNNER_LABELS"
+fi
 
 if [ "$EPHEMERAL_RUNNER" = "true" ]; then
     CONFIG_ARGS="$CONFIG_ARGS --ephemeral"
