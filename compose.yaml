@@ -38,8 +38,7 @@ services:
       GITHUB_URL: ${SLIDE1_GITHUB_URL}
       RUNNER_TOKEN: ${SLIDE1_RUNNER_TOKEN}
       RUNNER_NAME: ${SLIDE1_RUNNER_NAME}
-      EPHEMERAL_RUNNER: false
-      RUNNER_LABELS: slide1-python
+      
 
     group_add:
       - "${DOCKER_GID}"
@@ -60,9 +59,8 @@ services:
       GITHUB_URL: ${SLIDE2_GITHUB_URL}
       RUNNER_TOKEN: ${SLIDE2_RUNNER_TOKEN}
       RUNNER_NAME: ${SLIDE2_RUNNER_NAME}
-      EPHEMERAL_RUNNER: false
-      RUNNER_LABELS: slide2-nodejs
-
+      
+      
     group_add:
       - "${DOCKER_GID}"
 
